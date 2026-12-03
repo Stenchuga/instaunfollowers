@@ -327,6 +327,15 @@
     .card h3 { margin-bottom: .35em; }
     .card p { margin: 0; color: var(--braon-svetla); font-size: .975rem; }
 
+    /* ---------- Besplatni vodiči ---------- */
+    @media (min-width: 1000px) { .cards.cards-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+    .card-link:hover { transform: translateY(-2px); box-shadow: var(--senka); }
+    .card-link .oznaka { font-size: .8rem; font-weight: 700; color: var(--terakota-tamna); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .4em; }
+    .card-link .procitaj { margin-top: auto; padding-top: 14px; font-weight: 700; color: var(--terakota-tamna); }
+    .vodici-svi { text-align: center; margin-top: 1.5rem; }
+    .vodici-svi a { color: var(--terakota-tamna); font-weight: 700; }
+
     /* ---------- Kako ide ---------- */
     .steps {
       list-style: none;
@@ -995,6 +1004,35 @@
             <div class="answer"><p>U Word fajlu, pa možeš sam da dopišeš ili izmeniš šta želiš.</p></div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- BESPLATNI VODIČI -->
+    <section class="section" id="vodici" aria-labelledby="vodici-naslov" style="padding-top:16px">
+      <div class="container">
+        <h2 id="vodici-naslov">Besplatni vodiči</h2>
+        <p class="section-intro">Ako ipak pišeš sam, ovo će ti uštedeti vreme.</p>
+        <div class="cards cards-3">
+          <a class="card card-link" href="/blog/kako-izabrati-temu-seminarskog-rada/">
+            <span class="oznaka">Tema</span>
+            <h3>Kako izabrati temu seminarskog rada</h3>
+            <p>Tri vrste loših tema, kako da suziš svoju i test literature od 15 minuta.</p>
+            <span class="procitaj">Pročitaj →</span>
+          </a>
+          <a class="card card-link" href="/blog/kako-citirati-literaturu-apa-harvard-fusnote/">
+            <span class="oznaka">Citiranje</span>
+            <h3>Kako citirati literaturu: APA, Harvard i fusnote</h3>
+            <p>Knjiga, članak, sajt i zakon u sva tri stila, sa primerima i kvizom.</p>
+            <span class="procitaj">Pročitaj →</span>
+          </a>
+          <a class="card card-link" href="/blog/struktura-seminarskog-rada/">
+            <span class="oznaka">Struktura</span>
+            <h3>Struktura seminarskog rada</h3>
+            <p>Šta ide gde i koliko strana dobija koji deo, uz kalkulator strana.</p>
+            <span class="procitaj">Pročitaj →</span>
+          </a>
+        </div>
+        <p class="vodici-svi"><a href="/blog/">Svi vodiči →</a></p>
       </div>
     </section>
 
