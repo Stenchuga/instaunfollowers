@@ -883,7 +883,7 @@
             <textarea id="napomena" name="napomena" placeholder="Sve što treba da znamo: fakultet, stil citiranja, posebni zahtevi…"></textarea>
           </div>
 
-          <output class="price-live" id="cena" for="strane" aria-live="polite">Okvirna cena: <strong>1.500 din</strong></output>
+          <output class="price-live" id="cena" for="strane" aria-live="polite">Cena: <strong>1.500 din</strong></output>
 
           <button type="submit" class="btn btn-wa">
             <svg class="icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -983,7 +983,7 @@
           </details>
           <details>
             <summary>Imate li popust ako dovedem kolegu?</summary>
-            <div class="answer"><p>Da, ako si već radio sa nama. Kolega kog preporučiš plaća prvi rad 1.500 din, bez obzira na broj strana i rok. Kad on plati, ti dobijaš 50% popusta na sledeći rad. Samo neka nam u poruci napiše ko ga je poslao.</p></div>
+            <div class="answer"><p>Da, ako si već radio sa nama. Kolega kom preporučiš plaća prvi rad 1.500 din, bez obzira na broj strana i rok. Kad on plati, ti dobijaš 50% popusta na sledeći rad. Samo neka nam u poruci napiše ko ga je poslao.</p></div>
           </details>
           <details>
             <summary>Da li će neko saznati?</summary>
@@ -1089,10 +1089,10 @@
       function osveziCenu() {
         var n = brojStrana();
         if (n === null) {
-          cenaEl.innerHTML = 'Okvirna cena: <strong>unesi broj strana</strong>';
+          cenaEl.innerHTML = 'Cena: <strong>unesi broj strana</strong>';
           return;
         }
-        cenaEl.innerHTML = 'Okvirna cena: <strong>' + formatDin(izracunajCenu(n, rok())) + ' din</strong>';
+        cenaEl.innerHTML = 'Cena: <strong>' + formatDin(izracunajCenu(n, rok())) + ' din</strong>';
       }
       form.addEventListener('input', osveziCenu);
       form.addEventListener('change', osveziCenu);
@@ -1118,7 +1118,7 @@
           'Predmet: ' + form.predmet.value.trim() + '\n' +
           'Broj strana: ' + n + '\n' +
           'Rok: ' + r.naziv + '\n' +
-          'Okvirna cena: ' + formatDin(izracunajCenu(n, r)) + ' din\n' +
+          'Cena: ' + formatDin(izracunajCenu(n, r)) + ' din\n' +
           'Napomena: ' + (napomena || '-');
         var url = 'https://wa.me/' + WA_BROJ + '?text=' + encodeURIComponent(poruka);
         var win = window.open(url, '_blank');
