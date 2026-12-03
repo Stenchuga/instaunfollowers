@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Izrada seminarskih radova | seminarski.in.rs</title>
+  <meta name="description" content="Izrada seminarskih radova po uputstvu profesora. Do 10 strana 1.500 din, rok 3 dana, hitno za 24h. Prvo vidiš sadržaj i uvod, pa tek onda plaćaš.">
+  <meta name="theme-color" content="#FBF6EF">
+  <link rel="canonical" href="https://seminarski.in.rs/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:site_name" content="seminarski.in.rs">
+  <meta property="og:url" content="https://seminarski.in.rs/">
+  <meta property="og:title" content="Izrada seminarskih radova | seminarski.in.rs">
+  <meta property="og:description" content="Izrada seminarskih radova po uputstvu profesora. Do 10 strana 1.500 din, rok 3 dana, hitno za 24h. Prvo vidiš sadržaj i uvod, pa tek onda plaćaš.">
+  <meta property="og:image" content="https://seminarski.in.rs/hero.png">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="Sreten Ćića Srećković u prazničnom džemperu, sa jelenskim rogovima i lampicama">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="hero.png">
+
+  <style>
+    :root {
+      --krem: #FBF6EF;
+      --bez: #F3E6D8;
+      --terakota: #C8553D;
+      --terakota-tamna: #A94530; /* za sitan tekst na svetloj pozadini (bolji kontrast) */
+      --braon: #3B2A20;
+      --braon-svetla: #6B5547;
+      --linija: #E6D3C0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --senka: 0 4px 18px rgba(59, 42, 32, .07);
+      --header-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--krem);
+      color: var(--braon);
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 .5em;
+    }
+    h1 { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); letter-spacing: .01em; }
+    h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); text-align: center; }
+    h3 { font-size: 1.125rem; font-weight: 500; }
+
+    p { margin: 0 0 1em; }
+    a { color: var(--terakota-tamna); }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+    .section { padding: 64px 0; }
+    .section-intro {
+      text-align: center;
+      color: var(--braon-svetla);
+      max-width: 560px;
+      margin: -.25em auto 2rem;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--braon); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100;
+    }
+    .skip-link:focus { left: 8px; }
+
+    :focus-visible {
+      outline: 3px solid var(--terakota);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* ---------- Ikonice ---------- */
+    .icon {
+      width: 28px; height: 28px;
+      fill: none;
+      stroke: var(--terakota);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    .icon-wa { fill: currentColor; stroke: none; }
+
+    /* ---------- Dugmad ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color .2s, color .2s, transform .2s;
+    }
+    /* Sporedno dugme: namerno tiho, da se izdvaja samo WhatsApp */
+    .btn-secondary {
+      background: transparent;
+      color: var(--terakota-tamna);
+      border-color: var(--terakota);
+    }
+    .btn-secondary:hover { background: var(--bez); }
+
+    /* Glavno WhatsApp dugme */
+    .btn-wa {
+      background: var(--terakota);
+      color: #fff;
+      font-size: 1.2rem; /* krupan, podebljan tekst = dobar kontrast na terakoti */
+      padding: 14px 28px;
+      box-shadow: 0 6px 18px rgba(200, 85, 61, .28);
+    }
+    .btn-wa:hover { background: #B54A33; transform: translateY(-1px); }
+    .btn-wa .icon-wa { width: 24px; height: 24px; }
+
+    /* ---------- Header / navigacija ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 246, 239, .96);
+      border-bottom: 1px solid var(--linija);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--header-h);
+    }
+    .logo {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 1.375rem;
+      color: var(--braon);
+      text-decoration: none;
+      letter-spacing: .01em;
+    }
+    .logo span { color: var(--terakota); }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px; height: 44px;
+      background: none;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--braon);
+    }
+    .menu-toggle svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+    .menu-toggle .close-ic { display: none; }
+    .menu-toggle[aria-expanded="true"] .open-ic { display: none; }
+    .menu-toggle[aria-expanded="true"] .close-ic { display: block; }
+
+    .main-nav {
+      display: none;
+      position: absolute;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: var(--krem);
+      border-bottom: 1px solid var(--linija);
+      box-shadow: var(--senka);
+    }
+    .main-nav.open { display: block; }
+    .main-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 8px 20px 16px;
+    }
+    .main-nav a {
+      display: block;
+      padding: 12px 4px;
+      color: var(--braon);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      border-bottom: 1px solid var(--linija);
+    }
+    .main-nav li:last-child a { border-bottom: 0; }
+    .main-nav a:hover { color: var(--terakota-tamna); }
+
+    @media (min-width: 768px) {
+      .menu-toggle { display: none; }
+      .main-nav {
+        display: block;
+        position: static;
+        background: none;
+        border: 0;
+        box-shadow: none;
+      }
+      .main-nav ul { display: flex; gap: 28px; padding: 0; }
+      .main-nav a { padding: 6px 0; border: 0; font-size: 1rem; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--krem);
+      overflow: hidden;
+    }
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 40px 0 28px;
+    }
+    .hero h1 { text-transform: uppercase; margin-bottom: .45em; }
+    .hero .lead {
+      font-size: 1.1875rem;
+      color: var(--braon);
+      max-width: 30ch;
+      margin-bottom: 1.5em;
+    }
+    .hero-img {
+      width: 100%;
+      height: clamp(300px, 85vw, 460px);
+      object-fit: cover;
+      object-position: 78% 0%;
+    }
+    .hero-wave {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      width: 100%;
+      height: 36px;
+      z-index: 1;
+      display: block;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        min-height: clamp(520px, 52vw, 720px);
+        display: flex;
+        align-items: center;
+      }
+      .hero-img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-position: 70% 0%;
+      }
+      .hero-text {
+        padding: 72px 0 96px;
+        max-width: 44%;
+      }
+      .hero .lead { font-size: 1.3125rem; }
+      .hero-wave { height: 56px; }
+    }
+    @media (min-width: 1400px) {
+      .hero-text { max-width: 40%; }
+    }
+
+    /* ---------- Kartice: Šta dobijaš ---------- */
+    .cards {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 560px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .cards { grid-template-columns: repeat(4, 1fr); } }
+
+    .card {
+      background: var(--bez);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+    }
+    .card .icon { width: 40px; height: 40px; margin-bottom: 12px; }
+    .card h3 { margin-bottom: .35em; }
+    .card p { margin: 0; color: var(--braon-svetla); font-size: .975rem; }
+
+    /* ---------- Kako ide ---------- */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1fr;
+      counter-reset: korak;
+    }
+    @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+
+    .step {
+      text-align: center;
+      padding: 0 8px;
+    }
+    .step-icon {
+      position: relative;
+      width: 76px; height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--bez);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-icon .icon { width: 34px; height: 34px; }
+    .step-num {
+      position: absolute;
+      top: -4px; left: -4px;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--krem);
+      border: 2px solid var(--terakota);
+      color: var(--terakota-tamna);
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: .9375rem;
+      line-height: 24px;
+      text-align: center;
+    }
+    .step p { color: var(--braon-svetla); margin: 0; }
+
+    /* ---------- Cene ---------- */
+    .price-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--bez);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+    .price-table th, .price-table td {
+      padding: 14px 20px;
+      text-align: left;
+    }
+    .price-table thead th {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 500;
+      font-size: 1.0625rem;
+      border-bottom: 2px solid var(--linija);
+    }
+    .price-table tbody tr + tr td,
+    .price-table tbody tr + tr th { border-top: 1px solid var(--linija); }
+    .price-table tbody th { font-weight: 400; }
+    .price-table td:last-child, .price-table th:last-child { text-align: right; white-space: nowrap; }
+    .price-table td { font-weight: 700; }
+    .price-note {
+      text-align: center;
+      margin: 18px 0 0;
+      color: var(--braon-svetla);
+    }
+    .price-note strong { color: var(--braon); }
+
+    /* ---------- Forma ---------- */
+    .form-section { background: var(--bez); }
+    .form-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--krem);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      box-shadow: var(--senka);
+    }
+    @media (min-width: 560px) { .form-card { padding: 36px 36px 32px; } }
+
+    .field { margin-bottom: 18px; }
+    .field label, .field legend {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .field .opt { font-weight: 400; color: var(--braon-svetla); }
+    .req { color: var(--terakota-tamna); }
+
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--braon);
+      background: #fff;
+      border: 1.5px solid var(--linija);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      min-height: 48px;
+      transition: border-color .2s;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--terakota);
+      box-shadow: 0 0 0 3px rgba(200, 85, 61, .18);
+    }
+    input::placeholder, textarea::placeholder { color: #9C877A; }
+
+    fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+    .radio-group { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 480px) { .radio-group { grid-template-columns: 1fr 1fr; } }
+    .radio {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1.5px solid var(--linija);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 48px;
+    }
+    .radio input {
+      accent-color: var(--terakota);
+      width: 18px; height: 18px;
+      margin: 0;
+      flex: none;
+    }
+    .radio:has(input:checked) { border-color: var(--terakota); background: #FFF9F4; }
+
+    .price-live {
+      display: block;
+      margin: 6px 0 20px;
+      padding: 14px 18px;
+      background: var(--bez);
+      border-radius: var(--radius-sm);
+      font-size: 1.125rem;
+      text-align: center;
+    }
+    .price-live strong {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 1.375rem;
+    }
+    .form-card .btn-wa { width: 100%; }
+    .form-hint {
+      margin: 14px 0 0;
+      font-size: .9rem;
+      color: var(--braon-svetla);
+      text-align: center;
+    }
+
+    /* ---------- Garancije ---------- */
+    .guarantees {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 800px) { .guarantees { grid-template-columns: repeat(3, 1fr); } }
+    .guarantee {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--bez);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .guarantee .icon-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--krem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .guarantee h3 { margin-bottom: .2em; }
+    .guarantee p { margin: 0; color: var(--braon-svetla); font-size: .975rem; }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+    .faq details {
+      background: var(--bez);
+      border-radius: var(--radius-sm);
+    }
+    .faq summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      border-radius: var(--radius-sm);
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+";
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--terakota-tamna);
+      transition: transform .2s;
+      flex: none;
+    }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq .answer { padding: 0 20px 18px; color: var(--braon-svetla); }
+    .faq .answer p { margin: 0; }
+
+    /* ---------- Kontakt ---------- */
+    .contact { text-align: center; }
+    .contact .btn-wa { font-size: 1.25rem; padding: 16px 34px; }
+    .contact-info {
+      margin: 22px auto 0;
+      max-width: 520px;
+      color: var(--braon-svetla);
+    }
+    .contact-info strong { color: var(--braon); }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: var(--bez);
+      padding: 32px 0 104px; /* prostor za plutajuće dugme */
+      text-align: center;
+      font-size: .95rem;
+    }
+    .site-footer p { margin: 0 0 .5em; }
+    .site-footer .brand { font-family: "Fredoka", sans-serif; font-weight: 600; }
+    .site-footer small { color: var(--braon-svetla); font-size: .8125rem; }
+
+    /* ---------- Plutajuće WhatsApp dugme ---------- */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--terakota);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(59, 42, 32, .25);
+      transition: transform .2s, background-color .2s;
+    }
+    .wa-float:hover { background: #B54A33; transform: scale(1.06); }
+    .wa-float .icon-wa { width: 32px; height: 32px; }
+    @media (min-width: 768px) {
+      .wa-float { right: 28px; bottom: 28px; width: 64px; height: 64px; }
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ikonice (SVG sprite) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </symbol>
+    <!-- dokument sa kvačicom -->
+    <symbol id="i-doc" viewBox="0 0 24 24">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/>
+      <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+      <path d="M19 8v4"/>
+      <path d="M14 3l5 5"/>
+      <path d="M8.5 11h6M8.5 14.5h4"/>
+      <path d="M15 18.5l1.8 1.8L20.5 16.5"/>
+    </symbol>
+    <!-- otvorena knjiga -->
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6.5C10.3 5 7.8 4.5 4 4.5v13c3.8 0 6.3.5 8 2 1.7-1.5 4.2-2 8-2v-13c-3.8 0-6.3.5-8 2z"/>
+      <path d="M12 6.5v13"/>
+      <path d="M7 8.5h2.5M7 11.5h2.5M14.5 8.5H17M14.5 11.5H17"/>
+    </symbol>
+    <!-- olovka -->
+    <symbol id="i-pen" viewBox="0 0 24 24">
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+      <path d="M14.5 5.5l3 3"/>
+      <path d="M13 20h7"/>
+    </symbol>
+    <!-- strelice (ispravke) -->
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/>
+      <path d="M4 4v4h4"/>
+      <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/>
+      <path d="M20 20v-4h-4"/>
+    </symbol>
+    <!-- formular / clipboard -->
+    <symbol id="i-form" viewBox="0 0 24 24">
+      <rect x="5" y="4" width="14" height="17" rx="2"/>
+      <path d="M9 4V3h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/>
+      <path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/>
+    </symbol>
+    <!-- cena / etiketa -->
+    <symbol id="i-tag" viewBox="0 0 24 24">
+      <path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7z"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+    </symbol>
+    <!-- slanje -->
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="M21 3L10 14"/>
+      <path d="M21 3l-6.5 18-4-7.5L3 9.5z"/>
+    </symbol>
+    <!-- oko -->
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <!-- štit -->
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/>
+      <path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>
+    </symbol>
+    <!-- katanac -->
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.5" width="14" height="10" rx="2"/>
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+      <path d="M12 14.5v2"/>
+    </symbol>
+    <!-- sat -->
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.5V12l3 2"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#top" aria-label="seminarski.in.rs, početak stranice">seminarski<span>.in.rs</span></a>
+
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Otvori meni">
+        <svg class="open-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="close-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="#kako-ide">Kako ide</a></li>
+          <li><a href="#cene">Cene</a></li>
+          <li><a href="#pitanja">Pitanja</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-naslov">
+      <div class="container">
+        <div class="hero-text">
+          <h1 id="hero-naslov">Uslužna izrada seminarskih radova</h1>
+          <p class="lead">Jer sigurno imaš važnija posla od pisanja seminarskog.</p>
+          <a class="btn btn-secondary" href="#upit">Pošalji upit</a>
+        </div>
+      </div>
+      <img class="hero-img" src="hero.png" width="1672" height="941"
+           alt="Sreten Ćića Srećković u šarenom prazničnom džemperu, sa jelenskim rogovima na glavi, zamišljeno gleda u novogodišnje lampice"
+           fetchpriority="high" decoding="async">
+      <svg class="hero-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 32C240 8 480 8 720 26s480 30 720 6v24H0z" fill="#FBF6EF"/>
+      </svg>
+    </section>
+
+    <!-- ŠTA DOBIJAŠ -->
+    <section class="section" id="sta-dobijas" aria-labelledby="sta-naslov">
+      <div class="container">
+        <h2 id="sta-naslov">Šta dobijaš</h2>
+        <div class="cards">
+          <article class="card">
+            <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+            <h3>Rad po uputstvu profesora</h3>
+            <p>Broj strana, font i struktura tačno kako traži profesor.</p>
+          </article>
+          <article class="card">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+            <h3>Citati u fusnotama</h3>
+            <p>Svaki izvor uredno naveden u fusnoti, plus spisak literature na kraju.</p>
+          </article>
+          <article class="card">
+            <svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>
+            <h3>Originalan tekst</h3>
+            <p>Svaki rad se piše od nule, po tvojoj temi.</p>
+          </article>
+          <article class="card">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <h3>Besplatne ispravke</h3>
+            <p>Ako profesor traži izmene, ispravljamo bez doplate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAKO IDE -->
+    <section class="section" id="kako-ide" aria-labelledby="kako-naslov" style="padding-top:16px">
+      <div class="container">
+        <h2 id="kako-naslov">Kako ide</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-icon"><span class="step-num" aria-hidden="true">1</span><svg class="icon" aria-hidden="true"><use href="#i-form"/></svg></div>
+            <h3>Popuni formu</h3>
+            <p>Tema, predmet, broj strana i rok. Traje manje od minuta.</p>
+          </li>
+          <li class="step">
+            <div class="step-icon"><span class="step-num" aria-hidden="true">2</span><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></div>
+            <h3>Cenu vidiš odmah</h3>
+            <p>Bez „cena na upit“ i bez cenkanja.</p>
+          </li>
+          <li class="step">
+            <div class="step-icon"><span class="step-num" aria-hidden="true">3</span><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></div>
+            <h3>Pošalji upit</h3>
+            <p>Otvara se WhatsApp sa popunjenom porukom. Upit pošalji kad god. Danju odgovaramo za pola sata, a noću čim se probudimo.</p>
+          </li>
+          <li class="step">
+            <div class="step-icon"><span class="step-num" aria-hidden="true">4</span><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
+            <h3>Vidiš pre nego što platiš</h3>
+            <p>Prvo dobijaš sadržaj i uvod, pa tek onda plaćaš ako si zadovoljan.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CENE -->
+    <section class="section" id="cene" aria-labelledby="cene-naslov" style="padding-top:16px">
+      <div class="container">
+        <h2 id="cene-naslov">Cene</h2>
+        <div class="price-box">
+          <table class="price-table">
+            <caption class="visually-hidden">Cenovnik izrade seminarskih radova</caption>
+            <thead>
+              <tr><th scope="col">Usluga</th><th scope="col">Cena</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Seminarski rad do 10 strana</th><td>1.500 din</td></tr>
+              <tr><th scope="row">Svaka sledeća strana</th><td>200 din</td></tr>
+              <tr><th scope="row">Hitna izrada (24h)</th><td>+50%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="price-note">Standardni rok izrade: <strong>3 dana</strong>.</p>
+      </div>
+    </section>
+
+    <!-- FORMA -->
+    <section class="section form-section" id="upit" aria-labelledby="upit-naslov">
+      <div class="container">
+        <h2 id="upit-naslov">Pošalji upit</h2>
+        <p class="section-intro">Popuni polja, odmah vidi cenu i pošalji nam poruku na WhatsApp.</p>
+
+        <form class="form-card" id="upit-forma" novalidate>
+          <div class="field">
+            <label for="tema">Tema rada <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="tema" name="tema" required autocomplete="off" placeholder="npr. Uloga centralne banke u kontroli inflacije">
+          </div>
+
+          <div class="field">
+            <label for="predmet">Predmet <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="predmet" name="predmet" required autocomplete="off" placeholder="npr. Monetarna ekonomija">
+          </div>
+
+          <div class="field">
+            <label for="strane">Broj strana <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="strane" name="strane" required min="1" step="1" inputmode="numeric" value="10">
+          </div>
+
+          <fieldset class="field">
+            <legend>Rok</legend>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="rok" value="standardno" checked> Standardno (3 dana)</label>
+              <label class="radio"><input type="radio" name="rok" value="hitno"> Hitno (24h, +50%)</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="napomena">Napomena <span class="opt">(opciono)</span></label>
+            <textarea id="napomena" name="napomena" placeholder="Sve što treba da znamo: fakultet, stil citiranja, posebni zahtevi…"></textarea>
+          </div>
+
+          <output class="price-live" id="cena" for="strane" aria-live="polite">Okvirna cena: <strong>1.500 din</strong></output>
+
+          <button type="submit" class="btn btn-wa">
+            <svg class="icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>
+            Pošalji upit na WhatsApp
+          </button>
+
+          <p class="form-hint">Uputstvo profesora i literaturu pošalji nam u WhatsApp prepisci.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- GARANCIJE -->
+    <section class="section" id="garancije" aria-labelledby="garancije-naslov">
+      <div class="container">
+        <h2 id="garancije-naslov">Garancije</h2>
+        <div class="guarantees">
+          <div class="guarantee">
+            <div class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+            <div>
+              <h3>Besplatne ispravke</h3>
+              <p>7 dana nakon predaje rada.</p>
+            </div>
+          </div>
+          <div class="guarantee">
+            <div class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div>
+            <div>
+              <h3>Diskrecija</h3>
+              <p>Tvoje ime i rad ostaju samo između nas.</p>
+            </div>
+          </div>
+          <div class="guarantee">
+            <div class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+            <div>
+              <h3>Poštovanje rokova</h3>
+              <p>Rad dobijaš kad smo se dogovorili.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="pitanja" aria-labelledby="pitanja-naslov" style="padding-top:16px">
+      <div class="container">
+        <h2 id="pitanja-naslov">Česta pitanja</h2>
+        <div class="faq">
+          <details>
+            <summary>Koliko košta?</summary>
+            <div class="answer"><p>Do 10 strana 1.500 din, svaka sledeća strana 200 din. Na primer, rad od 15 strana je 2.500 din.</p></div>
+          </details>
+          <details>
+            <summary>Koliko brzo?</summary>
+            <div class="answer"><p>Standardni rok je 3 dana. Ako ti gori, hitna izrada je za 24 sata, uz doplatu od 50%.</p></div>
+          </details>
+          <details>
+            <summary>Kako se plaća?</summary>
+            <div class="answer"><p>Prvo ti šaljemo sadržaj i uvod. Ako si zadovoljan, uplaćuješ ceo iznos, a mi završavamo rad.</p></div>
+          </details>
+          <details>
+            <summary>Iz kojih oblasti radite?</summary>
+            <div class="answer"><p>Pravo, ekonomija, menadžment i druge društvene nauke. Ako nisi siguran, pošalji temu pa ćemo ti reći.</p></div>
+          </details>
+          <details>
+            <summary>Da li poštujete uputstvo mog profesora?</summary>
+            <div class="answer"><p>Da. Pošalji nam uputstvo, a rad sređujemo tačno po njemu: broj strana, font, citiranje i literaturu.</p></div>
+          </details>
+          <details>
+            <summary>Šta ako profesor traži izmene?</summary>
+            <div class="answer"><p>Pošalji nam komentare, ispravke su besplatne 7 dana.</p></div>
+          </details>
+          <details>
+            <summary>Da li je rad originalan?</summary>
+            <div class="answer"><p>Da, svaki rad se piše od nule, po tvojoj temi.</p></div>
+          </details>
+          <details>
+            <summary>Da li koristite AI?</summary>
+            <div class="answer"><p>Rad pišemo mi, od prve do poslednje rečenice. AI koristimo samo za lekturu i za uredno formatiranje citata i fusnota, kao spell-check u Word-u, samo pametnije.</p></div>
+          </details>
+          <details>
+            <summary>Da li će neko saznati?</summary>
+            <div class="answer"><p>Ne. Tvoje ime i rad ostaju samo između nas.</p></div>
+          </details>
+          <details>
+            <summary>U kom formatu dobijam rad?</summary>
+            <div class="answer"><p>U Word fajlu, pa možeš sam da dopišeš ili izmeniš šta želiš.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact" id="kontakt" aria-labelledby="kontakt-naslov" style="padding-top:16px">
+      <div class="container">
+        <h2 id="kontakt-naslov">Kontakt</h2>
+        <a class="btn btn-wa" href="https://wa.me/381653192340" target="_blank" rel="noopener">
+          <svg class="icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>
+          Piši nam na WhatsApp
+        </a>
+        <p class="contact-info"><strong>Radno vreme: 0–24</strong> · Upit pošalji kad god. Danju odgovaramo za pola sata, a noću čim se probudimo.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><span class="brand">seminarski.in.rs</span> · Jer sigurno imaš važnija posla od pisanja seminarskog.</p>
+      <small>Lik Sretena Ćiće Srećkovića korišćen uz dozvolu Dnevnjaka.</small>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/381653192340" target="_blank" rel="noopener" aria-label="Piši nam na WhatsApp">
+    <svg class="icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      var WA_BROJ = '381653192340';
+
+      /* Hamburger meni */
+      var toggle = document.querySelector('.menu-toggle');
+      var nav = document.getElementById('main-nav');
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Zatvori meni' : 'Otvori meni');
+      }
+      toggle.addEventListener('click', function () {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+
+      /* Cena */
+      var form = document.getElementById('upit-forma');
+      var straneEl = document.getElementById('strane');
+      var cenaEl = document.getElementById('cena');
+
+      function formatDin(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+      function brojStrana() {
+        var n = parseInt(straneEl.value, 10);
+        return (isNaN(n) || n < 1) ? null : n;
+      }
+      function hitno() {
+        return form.querySelector('input[name="rok"]:checked').value === 'hitno';
+      }
+      function izracunajCenu(strane, jeHitno) {
+        var cena = 1500 + Math.max(0, strane - 10) * 200;
+        if (jeHitno) cena = Math.round(cena * 1.5);
+        return cena;
+      }
+      function osveziCenu() {
+        var n = brojStrana();
+        if (n === null) {
+          cenaEl.innerHTML = 'Okvirna cena: <strong>unesi broj strana</strong>';
+          return;
+        }
+        cenaEl.innerHTML = 'Okvirna cena: <strong>' + formatDin(izracunajCenu(n, hitno())) + ' din</strong>';
+      }
+      form.addEventListener('input', osveziCenu);
+      form.addEventListener('change', osveziCenu);
+      osveziCenu();
+
+      /* Slanje na WhatsApp */
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        ['tema', 'predmet'].forEach(function (id) {
+          var el = form[id];
+          el.setCustomValidity(el.value.trim() ? '' : 'Popuni ovo polje.');
+        });
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var n = brojStrana();
+        var jeHitno = hitno();
+        var napomena = form.napomena.value.trim();
+        var poruka =
+          'Zdravo! Treba mi seminarski rad.\n' +
+          'Tema: ' + form.tema.value.trim() + '\n' +
+          'Predmet: ' + form.predmet.value.trim() + '\n' +
+          'Broj strana: ' + n + '\n' +
+          'Rok: ' + (jeHitno ? 'Hitno (24h)' : 'Standardno (3 dana)') + '\n' +
+          'Okvirna cena: ' + formatDin(izracunajCenu(n, jeHitno)) + ' din\n' +
+          'Napomena: ' + (napomena || '-');
+        var url = 'https://wa.me/' + WA_BROJ + '?text=' + encodeURIComponent(poruka);
+        var win = window.open(url, '_blank');
+        if (win) { win.opener = null; } else { window.location.href = url; }
+      });
+    })();
+  </script>
+</body>
+</html>
