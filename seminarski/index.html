@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Izrada seminarskih radova za sve fakultete, čak i za 12 sati. Do 10 strana 1.500 din, rok 3 dana. Prvo vidiš sadržaj i uvod, pa tek onda plaćaš.">
+  <meta name="description" content="Izrada seminarskih radova za sve fakultete, čak i za 12 sati. Do 10 strana 1.700 din, rok 3 dana. Prvo vidiš sadržaj i uvod, pa tek onda plaćaš.">
   <meta name="theme-color" content="#FBF6EF">
   <link rel="canonical" href="https://www.seminarski.in.rs/">
 
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="seminarski.in.rs">
   <meta property="og:url" content="https://www.seminarski.in.rs/">
   <meta property="og:title" content="Izrada seminarskih radova | seminarski.in.rs">
-  <meta property="og:description" content="Izrada seminarskih radova za sve fakultete, čak i za 12 sati. Do 10 strana 1.500 din, rok 3 dana. Prvo vidiš sadržaj i uvod, pa tek onda plaćaš.">
+  <meta property="og:description" content="Izrada seminarskih radova za sve fakultete, čak i za 12 sati. Do 10 strana 1.700 din, rok 3 dana. Prvo vidiš sadržaj i uvod, pa tek onda plaćaš.">
   <meta property="og:image" content="https://www.seminarski.in.rs/hero.png">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
@@ -339,6 +339,8 @@
     .vodici-svi { text-align: center; margin-top: 1.5rem; }
     .vodici-svi a { color: var(--terakota-tamna); font-weight: 700; }
 
+    .price-note { margin: .6em 0 1.2em; font-size: .875rem; color: var(--braon-svetla); }
+
     /* ---------- Kako ide ---------- */
     .steps {
       list-style: none;
@@ -503,33 +505,6 @@
       color: var(--braon-svetla);
       text-align: center;
     }
-
-    /* ---------- Garancije ---------- */
-    .guarantees {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 800px) { .guarantees { grid-template-columns: repeat(3, 1fr); } }
-    .guarantee {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      background: var(--bez);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    .guarantee .icon-circle {
-      width: 56px; height: 56px;
-      border-radius: 50%;
-      background: var(--krem);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: none;
-    }
-    .guarantee h3 { margin-bottom: .2em; }
-    .guarantee p { margin: 0; color: var(--braon-svetla); font-size: .975rem; }
 
     /* ---------- Dovedi kolegu ---------- */
     .referral {
@@ -751,7 +726,7 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Glavna navigacija">
         <ul>
-          <li><a href="#kako-ide">Kako ide</a></li>
+          <li><a href="#kako-ide">Kako funkcioniše</a></li>
           <li><a href="#cene">Cene</a></li>
           <li><a href="#pitanja">Pitanja</a></li>
           <li><a href="/blog/">Blog</a></li>
@@ -812,22 +787,22 @@
     <!-- KAKO IDE -->
     <section class="section" id="kako-ide" aria-labelledby="kako-naslov" style="padding-top:16px">
       <div class="container">
-        <h2 id="kako-naslov">Kako ide</h2>
+        <h2 id="kako-naslov">Kako funkcioniše</h2>
         <ol class="steps">
           <li class="step">
             <div class="step-icon"><span class="step-num" aria-hidden="true">1</span><svg class="icon" aria-hidden="true"><use href="#i-form"/></svg></div>
-            <h3>Popuni formu</h3>
-            <p>Tema, predmet, broj strana i rok. Traje manje od minuta.</p>
+            <h3>Popuniš formu</h3>
+            <p>Tema, predmet, broj strana i rok.</p>
           </li>
           <li class="step">
             <div class="step-icon"><span class="step-num" aria-hidden="true">2</span><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></div>
             <h3>Cenu vidiš odmah</h3>
-            <p>Bez „cena na upit“ i bez cenkanja.</p>
+            <p>Nema „cena na upit“ i nema cenkanja.</p>
           </li>
           <li class="step">
             <div class="step-icon"><span class="step-num" aria-hidden="true">3</span><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></div>
-            <h3>Pošalji upit</h3>
-            <p>Otvara se WhatsApp sa popunjenom porukom. Upit pošalji kad god. Danju odgovaramo za pola sata, a noću čim se probudimo.</p>
+            <h3>Pošalješ upit</h3>
+            <p>Otvara se WhatsApp sa popunjenom porukom. Upit pošalji kad god, odgovaramo čim ga vidimo.</p>
           </li>
           <li class="step">
             <div class="step-icon"><span class="step-num" aria-hidden="true">4</span><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
@@ -849,7 +824,7 @@
               <tr><th scope="col">Usluga</th><th scope="col">Cena</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Seminarski rad do 10 strana</th><td>1.500 din</td></tr>
+              <tr><th scope="row">Seminarski rad do 10 strana</th><td>1.700 din</td></tr>
               <tr><th scope="row">Svaka sledeća strana</th><td>200 din</td></tr>
               <tr><th scope="row">Hitna izrada (24h)</th><td>+50%</td></tr>
               <tr><th scope="row">Gori mi pod nogama (12h)</th><td>+100%</td></tr>
@@ -896,7 +871,8 @@
             <textarea id="napomena" name="napomena" placeholder="Sve što treba da znamo: fakultet, stil citiranja, posebni zahtevi…"></textarea>
           </div>
 
-          <output class="price-live" id="cena" for="strane" aria-live="polite">Cena: <strong>1.500 din</strong></output>
+          <output class="price-live" id="cena" for="strane" aria-live="polite">Okvirna cena: <strong>1.700 din</strong></output>
+          <p class="price-note">Cena važi kad su izvori dostupni na internetu ili ih ti pošalješ. Ako rad traži literaturu koja postoji samo u biblioteci, doplata zavisi od toga koliko izvora treba i gde se nalaze. Dogovaramo je unapred.</p>
 
           <button type="submit" class="btn btn-wa">
             <svg class="icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -905,36 +881,6 @@
 
           <p class="form-hint">Uputstvo profesora i literaturu pošalji nam u WhatsApp prepisci.</p>
         </form>
-      </div>
-    </section>
-
-    <!-- GARANCIJE -->
-    <section class="section" id="garancije" aria-labelledby="garancije-naslov">
-      <div class="container">
-        <h2 id="garancije-naslov">Garancije</h2>
-        <div class="guarantees">
-          <div class="guarantee">
-            <div class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
-            <div>
-              <h3>Besplatne ispravke</h3>
-              <p>7 dana nakon predaje rada.</p>
-            </div>
-          </div>
-          <div class="guarantee">
-            <div class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div>
-            <div>
-              <h3>Diskrecija</h3>
-              <p>Tvoje ime i rad ostaju samo između nas.</p>
-            </div>
-          </div>
-          <div class="guarantee">
-            <div class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
-            <div>
-              <h3>Poštovanje rokova</h3>
-              <p>Rad dobijaš kad smo se dogovorili.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -964,7 +910,7 @@
           </details>
           <details>
             <summary>Koliko košta?</summary>
-            <div class="answer"><p>Do 10 strana 1.500 din, svaka sledeća strana 200 din. Na primer, rad od 15 strana je 2.500 din.</p></div>
+            <div class="answer"><p>Do 10 strana 1.700 din, svaka sledeća strana 200 din. Na primer, rad od 15 strana je 2.700 din.</p></div>
           </details>
           <details>
             <summary>Koliko brzo?</summary>
@@ -1047,7 +993,7 @@
           <svg class="icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>
           Piši nam na WhatsApp
         </a>
-        <p class="contact-info"><strong>Radno vreme: 0–24</strong> · Upit pošalji kad god. Danju odgovaramo za pola sata, a noću čim se probudimo.</p>
+        <p class="contact-info"><strong>Radno vreme: 0–24</strong> · Upit pošalji kad god, odgovaramo čim ga vidimo.</p>
       </div>
     </section>
 
@@ -1124,16 +1070,16 @@
         return ROKOVI[form.querySelector('input[name="rok"]:checked').value];
       }
       function izracunajCenu(strane, r) {
-        var cena = 1500 + Math.max(0, strane - 10) * 200;
+        var cena = 1700 + Math.max(0, strane - 10) * 200;
         return Math.round(cena * r.faktor);
       }
       function osveziCenu() {
         var n = brojStrana();
         if (n === null) {
-          cenaEl.innerHTML = 'Cena: <strong>unesi broj strana</strong>';
+          cenaEl.innerHTML = 'Okvirna cena: <strong>unesi broj strana</strong>';
           return;
         }
-        cenaEl.innerHTML = 'Cena: <strong>' + formatDin(izracunajCenu(n, rok())) + ' din</strong>';
+        cenaEl.innerHTML = 'Okvirna cena: <strong>' + formatDin(izracunajCenu(n, rok())) + ' din</strong>';
       }
       form.addEventListener('input', osveziCenu);
       form.addEventListener('change', osveziCenu);
@@ -1159,7 +1105,7 @@
           'Predmet: ' + form.predmet.value.trim() + '\n' +
           'Broj strana: ' + n + '\n' +
           'Rok: ' + r.naziv + '\n' +
-          'Cena: ' + formatDin(izracunajCenu(n, r)) + ' din\n' +
+          'Okvirna cena: ' + formatDin(izracunajCenu(n, r)) + ' din\n' +
           'Napomena: ' + (napomena || '-');
         var url = 'https://wa.me/' + WA_BROJ + '?text=' + encodeURIComponent(poruka);
         var win = window.open(url, '_blank');
