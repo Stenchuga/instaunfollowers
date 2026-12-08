@@ -49,7 +49,7 @@
   // ================= BEATS: one idea each =================
   const BEATS = [
     { id: 'hook', t0: 0.00, t1: 4.50, screen: 'IZLAZAK (neon) · ?' },
-    { id: 'party', t0: 4.86, t1: 9.10, screen: 'srećni · veseli · 0 × „j*** mater"' },
+    { id: 'party', t0: 4.86, t1: 9.10, screen: 'srećni · veseli · „j*** mater" (precrtano)' },
     { id: 'needles', t0: 9.56, t1: 11.44, screen: 'na iglama' },
     { id: 'worries', t0: 11.76, t1: 14.00, screen: '1001 briga' },
     { id: 'drinks', t0: 14.32, t1: 18.26, screen: '½ l rakije + 7 piva' },
@@ -581,12 +581,11 @@
     { const p1 = toScr(cam, 175, 660), p2 = toScr(cam, 545, 660);
       pill(x, p1[0], p1[1], 'srećni', 36, { s: pop(t, T.srecni), a: pOut, bg: C.yellow, ptr: true });
       pill(x, p2[0], p2[1], 'veseli', 36, { s: pop(t, T.veseli), a: pOut, bg: C.cyan, ptr: true }); }
-    // 0 × "j*** mater": a speech bubble struck out, and a big zero
-    { const s0 = pop(t, T.niko, 0.35, 1.8), s1 = pop(t, T.jebe, 0.35, 1.6);
-      if (s0 > 0 && pOut > 0) {
+    // "j*** mater": a speech bubble that gets struck out
+    { const s1 = pop(t, T.jebe, 0.35, 1.6);
+      if (s1 > 0 && pOut > 0) {
         x.save(); x.globalAlpha = pOut;
-        x.save(); x.translate(150, 215); x.scale(s0, s0); text(x, '0', 0, 0, 140, C.yellow); x.restore();
-        x.save(); x.translate(430, 215); x.scale(s1, s1);
+        x.save(); x.translate(360, 215); x.scale(s1, s1);
         x.fillStyle = 'rgba(10,8,46,0.4)'; rr(x, -175, -50 + 8, 350, 100, 50); x.fill();
         x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(-90, 30); x.lineTo(-120, 82); x.lineTo(-40, 42); x.fill(); rr(x, -175, -50, 350, 100, 50); x.fill();
         text(x, 'j*** mater', 0, 2, 46, C.ink, { font: 'head', shadow: false });

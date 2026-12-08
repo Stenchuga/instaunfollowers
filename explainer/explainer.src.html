@@ -82,13 +82,12 @@
     k.play('neon', POP(T.neon), { dur: 0.36, gain: 0.55 });
     k.tone(POP(T.neon) + 0.3, { f: 120, type: 'sawtooth', dur: 0.9, gain: 0.03, hold: 0.5, filter: 'lowpass', f2: 600, minor: true });
 
-    // ---- 2 PARTY: the camera moves in, pills, the clink, 0, the struck-out bubble
+    // ---- 2 PARTY: the camera moves in, pills, the clink, the struck-out bubble
     air(T.partyCam[0], T.partyCam[1] - T.partyCam[0] + 0.2, 900, 0.4, 0, 0.5, true);
     k.play('pop', POP(T.srecni), { f: 700, pan: pan(175) });
     k.play('pop', POP(T.veseli), { f: 820, pan: pan(545) });
     clink(T.niko - 0.15, 1, -0.3, false); clink(T.niko - 0.09, 0.9, 0.3, false);
     k.play('sparkle', T.niko, { n: 5, gain: 0.8, minor: true });
-    k.play('pop', POP(T.niko), { f: 420, gain: 1.1, pan: pan(150) });
     boop(POP(T.jebe), 520, 1, pan(430), false);
     k.play('stroke', T.jebe + 0.25, { dur: 0.25, material: 'marker', pan: pan(430), minor: true });
 
