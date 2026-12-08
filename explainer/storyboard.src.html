@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard: Nisi sam (seminarski.in.rs)</title>
+<meta name="claude:search" content="Vizuelni storyboard za vertikalni animirani spot od 37 sekundi u stilu ravne vektorske ilustracije. Mreža od jedanaest kadrova sa vremenima iz voiceovera, tekstom na ekranu, prelazima i zvukovima. Priča ide od noćnog izlaska na splavu do toplog krem završetka sa adresom sajta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;900&display=block">
+<style>
+  :root { --cream:#FBF6EF; --beige:#F3E6D8; --terra:#C8553D; --terraD:#A94530; --brown:#3B2A20; --brownL:#6B5547; --line:#E6D3C0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--brown); font-family: "Nunito", sans-serif; }
+  header { padding: 32px 28px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 34px; margin: 0 0 6px; }
+  h1 span { color: var(--terra); }
+  header p { margin: 4px 0; color: var(--brownL); font-size: 16px; line-height: 1.5; max-width: 900px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; padding: 20px 28px 10px; max-width: 1400px; margin: 0 auto; }
+  .panel { background: var(--beige); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .panel canvas { width: 100%; aspect-ratio: 9 / 16; display: block; background: #090b2c; }
+  .meta { padding: 12px 14px 16px; font-size: 14px; line-height: 1.45; }
+  .num { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 20px; display: flex; justify-content: space-between; align-items: baseline; }
+  .num b { color: var(--terra); }
+  .time { font-family: "Nunito"; font-weight: 700; font-size: 14px; color: var(--brownL); }
+  .say { color: var(--brownL); font-style: italic; margin: 4px 0 8px; }
+  .row { margin: 5px 0; }
+  .row .k { display: inline-block; font-weight: 900; color: var(--terraD); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+  .onscreen { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--brown); }
+  .notes { max-width: 1400px; margin: 0 auto; padding: 10px 28px 48px; }
+  .notes h2 { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 24px; margin: 18px 0 8px; }
+  .notes li { margin: 6px 0; line-height: 1.5; color: var(--brown); }
+  .notes .muted { color: var(--brownL); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Storyboard: <span>„Nisi sam"</span> (seminarski.in.rs)</h1>
+  <p>Format 9:16 (1080×1920) za Instagram/TikTok · trajanje 37,0 s · stil „Flat-Vector Science". Svaki kadar je nacrtan istim kodom koji će pokretati animaciju. Boje idu od hladne noći (problem) do toplog krem svijeta brenda (rješenje).</p>
+  <p>Tekst na ekranu su samo ključne riječi i brojevi. Titlove dodaješ u montaži.</p>
+</header>
+<div class="grid" id="grid"></div>
+<section class="notes">
+  <h2>Pretpostavke i odluke</h2>
+  <ul>
+    <li><b>Gdje:</b> izlazak je na splavu na rijeci, noću, sa gradom u pozadini. Tamnoplavo-ljubičasto nebo iz reference ovdje je stvarno noćno nebo.</li>
+    <li><b>„Pola litre rakije":</b> nacrtana kao flaša od 0,5 l sa zlatnom šljivovicom (etiketa sa šljivom). <b>„7 piva"</b> je sedam krigli na stolu.</li>
+    <li><b>„3 krivične prijave":</b> tri lista sa crvenim pečatom „PRIJAVA". <b>„Polupansion"</b> je šala: doručak (hljeb i čaj) na poslužavniku u ćeliji i tri hotelske zvjezdice.</li>
+    <li><b>„Nam" / tim:</b> dva okrugla lika u terakoti predstavljaju seminarski.in.rs. Oni preuzimaju hrpu „SEMINARSKI RAD" sa junakove glave na svoje glave („na sebe").</li>
+    <li><b>Psovka:</b> na ekranu piše samo „j*** mater", u precrtanom oblačiću pored velike nule (niko nikom). Pištanje radiš ti u montaži.</li>
+    <li><b>Završni logo:</b> „seminarski" je braon #3B2A20, „.in.rs" je terakota #C8553D, Fredoka SemiBold na kremu #FBF6EF, kao na tvom logu. Na krem dijelu nema sjenki ni sjaja, a likovi zadržavaju zaobljeno sjenčenje stila.</li>
+    <li><b>Broj 1001:</b> brojač ide od 0 do 1001 i staje tačno na „jednu". Kasnije se jedna briga odvaja iz tog roja i postaje seminarski rad. Na „teret" se pojavljuje „−1 briga".</li>
+    <li><b>Sigurne zone:</b> sav ključni tekst je između y≈150 i y≈1020 (od 1280), da ga ne pokriju dugmići i opis na Instagramu i TikToku.</li>
+  </ul>
+</section>
+<script>/*@@HARNESS@@*/</script>
+<script>/*@@SCENE@@*/</script>
+<script>
+const PANELS = [
+  { beat: 'hook', t: 4.2, say: 'Je l znaš onaj osećaj kada jednostavno ne možeš da se opustiš u izlasku?',
+    text: 'IZLAZAK (neon), „?" iznad junaka',
+    how: 'Otvaranje: kamera se spušta sa zvjezdanog neba i mjeseca na splav. Na „opustiš" iskače „?", a na „izlasku" se pali neon IZLAZAK.',
+    snd: 'Mekani whoosh spuštanja kamere, boop za „?", zujanje neona kad se upali.' },
+  { beat: 'party', t: 8.95, say: 'Svi oko tebe srećni, veseli, niko nikom ne j*** mater,',
+    text: '„srećni" · „veseli" · 0 · „j*** mater" (precrtano)',
+    how: 'Isti kadar, bez reza. Na „Svi" plesači jače poskakuju. Na „srećni" i „veseli" iskaču pilule. Na „niko" dvojica se kucaju kriglama, lete srca i iskače velika 0. Na „jebe" se pojavi oblačić koji se precrta.',
+    snd: 'Dva popa za pilule, zveckanje krigli, mali sparkle za srca, potez flomasterom za precrtavanje.' },
+  { beat: 'needles', t: 11.3, say: 'a ti kao na iglama.',
+    text: 'na iglama',
+    how: 'Isti kadar. U pauzi prije „a ti" zabava se zatamni kao pod reflektorom i kamera uđe bliže junaku. Na „iglama" igle uklizaju sa strana i odozdo, a junak se trese i znoji.',
+    snd: 'Tihi pad zabave (whoosh nadolje), metalni tick za svaku iglu, napeti ton.' },
+  { beat: 'worries', t: 13.85, say: 'Imaš hiljadu i jednu brigu u glavi,',
+    text: '1001 · briga',
+    how: 'Isti kadar. Igle se povuku, a iz glave izleti roj kuglica sa „!" i „?" koje kruže oko nje kao prsten planete. Brojač broji i staje na 1001 na „jednu", a na „brigu" dolazi riječ „briga".',
+    snd: 'Brzi boopovi dok brige izlaze, tock za brojač koji ubrzava, akord kad sleti 1001.' },
+  { beat: 'drinks', t: 18.15, say: 'pa onda tako nervozan i pijan pretvoriš pola litre rakije i 7 piva',
+    text: '½ l · rakije · + · 7 · piva',
+    how: 'Isti kadar. Brige se vrate u glavu, a kamera se spusti na sto. Na „nervozan" junak drhti, na „pijan" dobije spiralne oči i rumene obraze. Na „pola" iskače flaša i „½ l", a na „7" sedam krigli redom.',
+    snd: 'Pop za flašu, sedam brzih staklenih tockova, mekani glas „hic" na „pijan".' },
+  { beat: 'charges', t: 19.4, say: 'u 3 krivične prijave',
+    text: '3 · krivične prijave',
+    how: 'Isti kadar, pretvaranje: flaša i krigle odlete prema vrhu i postanu tri lista prijave. Na „3" iskače crveni broj, na „krivične" pilula, a sa strana počnu treptati rotacija.',
+    snd: 'Usisni swish, tri udarca pečata, kratka sirena ispod svega.' },
+  { beat: 'station', t: 22.4, say: 'i polupansion u najbližoj policijskoj stanici.',
+    text: 'POLUPANSION · ★★★ · POLICIJA',
+    how: 'Promjena scene (skok mjesta): ogromna kupola rotacije preleti preko kadra kao brisač. Iza nje je ćelija, a rešetke padnu na „i". Na „polupansion" dođu poslužavnik s doručkom, pilula i tri hotelske zvjezdice. Na „policijskoj" iskače tabla POLICIJA.',
+    snd: 'Whoosh rotacije, zvek rešetki, ding hotelskog zvonceta za polupansion, stamp za tablu.' },
+  { beat: 'seminar', t: 26.85, say: 'Ako je bar jedna od briga koje te more seminarski rad,',
+    text: 'SEMINARSKI RAD',
+    how: 'Isti prostor, kamera u pauzi prođe kroz rešetke prema junaku. Prsten briga se vrati. Na „jedna" jedna briga zasvijetli terakotom, a ostale se priguše. Ona raste i na „seminarski" se pretvori u hrpu papira, koja na „rad" padne junaku na glavu.',
+    snd: 'Whoosh kroz rešetke, topli pluck za izdvojenu brigu, riser dok raste, papir i težak thud kad padne.' },
+  { beat: 'lift', t: 29.55, say: 'dozvoli nam da na sebe preuzmemo taj teret.',
+    text: '−1 briga',
+    how: 'Isti kadar. Na „dozvoli" ulijeću dva lika u terakoti (tim), a kamera se pomjeri da ih uhvati. Na „sebe" hrpa u luku pređe sa junakove glave na njihove. Junak se ispravi i nasmije, a na „teret" iskače „−1 briga".',
+    snd: 'Dva vesela boopa za tim, uzlazni swish za prenos, meki slap kad sleti, success akord na „teret".' },
+  { beat: 'notalone', t: 31.1, say: 'Nisi sam.',
+    text: 'Nisi sam.',
+    how: 'Promjena scene (preokret): toplo svjetlo iz terakote preplavi ekran i ostanemo u krem svijetu brenda. Junak i tim skaču i grle se. Na „Nisi" i „sam." naslov iskače riječ po riječ.',
+    snd: 'Topli swell u svjetlo, cvjetajući akord za novi svijet, puni akord na „Nisi sam".' },
+  { beat: 'url', t: 36.5, say: 'www.seminarski.in.rs',
+    text: 'www. · seminarski · .in · .rs',
+    how: 'Isti krem svijet. Naslov ode gore, a likovi se spuste dolje. Logo se slaže tačno uz glas („www.", „seminarski", „.in", „.rs"), zatim se ispod iscrta tačkasta terakota linija. Kadar se drži do 37,0 s.',
+    snd: 'Pop za svaki dio adrese, sparkle i završni akord na „.rs".' },
+];
+const fmt = (s) => { const m = Math.floor(s / 60), r = (s - m * 60).toFixed(2).padStart(5, '0'); return `${String(m).padStart(2, '0')}:${r}`; };
+(async () => {
+  const sample = 'AaZz09 čćšžđČĆŠŽĐ ½−★';
+  try { await Promise.all(['600 64px "Fredoka"', '900 64px "Nunito"', '700 28px "Nunito"'].map((f) => document.fonts.load(f, sample))); await document.fonts.ready; } catch (e) {}
+  const grid = document.getElementById('grid');
+  PANELS.forEach((p, i) => {
+    const b = FVS.BEATS.find((q) => q.id === p.beat);
+    const el = document.createElement('div'); el.className = 'panel';
+    const cv = document.createElement('canvas'); cv.width = 720; cv.height = 1280; el.appendChild(cv);
+    el.insertAdjacentHTML('beforeend', `<div class="meta">
+      <div class="num"><span>Beat <b>${i + 1}</b></span><span class="time">${fmt(b.t0)} – ${fmt(b.t1)}</span></div>
+      <div class="say">„${p.say}"</div>
+      <div class="row"><span class="k">Na ekranu</span><span class="onscreen">${p.text}</span></div>
+      <div class="row"><span class="k">Prelaz</span>${p.how}</div>
+      <div class="row"><span class="k">Zvuk</span>${p.snd}</div>
+      <div class="row muted" style="color:#6B5547;font-size:12px">kadar na ${p.t.toFixed(2)} s</div></div>`);
+    grid.appendChild(el);
+    const ctx = cv.getContext('2d'); FVS.explainer(ctx, 720, 1280, p.t);
+  });
+  window.STORYBOARD_READY = true;
+})();
+</script>
+</body>
+</html>
