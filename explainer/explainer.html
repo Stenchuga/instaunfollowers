@@ -566,25 +566,47 @@
     }
     x.restore();
   }
+  // Fredoka has no ć/č/Ć/Č/đ glyphs (the browser would fall back to another font for them), so headline text
+  // draws the base letter in Fredoka and the diacritic as a rounded stroke of the same weight.
+  const DIA = { 'ć': ['c', 'acute'], 'č': ['c', 'caron'], 'Ć': ['C', 'acute'], 'Č': ['C', 'caron'], 'đ': ['d', 'bar'] };
+  function headFill(x, s, X, Y, px) {
+    if (!/[ćčĆČđ]/.test(s)) { x.fillText(s, X, Y); return; }
+    const base = s.replace(/[ćčĆČđ]/g, (ch) => DIA[ch][0]), W = x.measureText(base).width, al = x.textAlign;
+    const x0 = al === 'center' ? X - W / 2 : al === 'right' || al === 'end' ? X - W : X;
+    x.save(); x.textAlign = 'left'; x.fillText(base, x0, Y);
+    x.strokeStyle = x.fillStyle; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = px * 0.085;
+    [...s].forEach((ch, i) => {
+      if (!DIA[ch]) return;
+      const pre = x.measureText(base.slice(0, i)).width, m = x.measureText(base[i]), cx = x0 + pre + m.width / 2, top = Y - m.actualBoundingBoxAscent;
+      const kind = DIA[ch][1], ay = top - px * 0.14;
+      x.beginPath();
+      if (kind === 'acute') { x.moveTo(cx - px * 0.045, ay + px * 0.055); x.lineTo(cx + px * 0.075, ay - px * 0.065); }
+      else if (kind === 'caron') { x.moveTo(cx - px * 0.1, ay - px * 0.055); x.lineTo(cx, ay + px * 0.045); x.lineTo(cx + px * 0.1, ay - px * 0.055); }
+      else { const by = top + px * 0.16; x.moveTo(cx + px * 0.06, by); x.lineTo(cx + px * 0.36, by); }
+      x.stroke();
+    });
+    x.restore();
+  }
   // flat text with a darker offset "long shadow" (o.font: 'head' for Fredoka; o.shadow:false on the cream scenes)
   function text(x, s, cx, cy, px, col, o = {}) {
     x.save(); x.font = o.font === 'head' ? FH(px, o.w || 600) : F(o.w || 900, px); x.textAlign = o.align || 'center'; x.textBaseline = 'middle';
     x.globalAlpha *= o.a == null ? 1 : o.a;
-    if (o.shadow !== false) { x.fillStyle = o.shadow || 'rgba(10,8,46,0.55)'; x.fillText(s, cx + px * 0.03, cy + px * 0.07); }
-    x.fillStyle = col; x.fillText(s, cx, cy); x.restore();
+    const put = o.font === 'head' ? (X, Y) => headFill(x, s, X, Y, px) : (X, Y) => x.fillText(s, X, Y);
+    if (o.shadow !== false) { x.fillStyle = o.shadow || 'rgba(10,8,46,0.55)'; put(cx + px * 0.03, cy + px * 0.07); }
+    x.fillStyle = col; put(cx, cy); x.restore();
   }
   function pill(x, cx, cy, s, px, o = {}) {
     const sc = o.s == null ? 1 : o.s, a = o.a == null ? 1 : o.a;
     if (sc <= 0.01 || a <= 0.01) return;
     x.save(); x.font = FH(px, 600);
-    const tw = x.measureText(s).width, w = tw + px * 1.15, h = px * 1.6;
+    const tw = x.measureText(s.replace(/[ćčĆČđ]/g, (ch) => DIA[ch][0])).width, w = tw + px * 1.15, h = px * 1.6;
     x.translate(cx, cy); x.scale(sc, sc); x.globalAlpha *= a;
     if (!o.flat) { x.fillStyle = 'rgba(10,8,46,0.4)'; rr(x, -w / 2, -h / 2 + px * 0.2, w, h, h / 2); x.fill(); }
     x.fillStyle = o.bg || '#ffffff';
     if (o.ptr) { x.beginPath(); x.moveTo(-px * 0.35, h / 2 - 2); x.lineTo(0, h / 2 + px * 0.45); x.lineTo(px * 0.35, h / 2 - 2); x.fill(); }
     rr(x, -w / 2, -h / 2, w, h, h / 2); x.fill();
     if (!o.flat) { x.fillStyle = 'rgba(255,255,255,0.35)'; rr(x, -w / 2 + h * 0.25, -h / 2 + h * 0.12, w - h * 0.5, h * 0.16, h * 0.08); x.fill(); }
-    x.fillStyle = o.fg || C.ink; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, 0, px * 0.04);
+    x.fillStyle = o.fg || C.ink; x.textAlign = 'center'; x.textBaseline = 'middle'; headFill(x, s, 0, px * 0.04, px);
     x.restore();
     return w;
   }
