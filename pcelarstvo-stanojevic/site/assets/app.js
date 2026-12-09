@@ -140,9 +140,18 @@
     form.elements["jezik"].value = lang === "en" ? "engleski" : "srpski";
     var btn = form.querySelector("button[type=submit]"), old = btn.textContent;
     btn.disabled = true; btn.textContent = T.sending;
-    var body = new URLSearchParams(new FormData(form)).toString();
-    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+    var fd = new FormData(form), data = {};
+    fd.forEach(function (v, k) { if (k !== "form-name" && k !== "bot-field") data[k] = v; });
+    data._honey = fd.get("bot-field") || "";
+    data._subject = "Nova porudžbina sa sajta – " + (data.ime || "");
+    data._template = "table";
+    data._captcha = "false";
+    if (data.email) data._replyto = data.email;
+    fetch("https://formsubmit.co/ajax/" + (S.formEmail || S.email), {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data)
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (j && String(j.success) === "false") throw new Error(j.message || "fail"); })
       .then(function () { save({}); document.getElementById("checkout").classList.add("hidden"); document.getElementById("done").classList.remove("hidden"); window.scrollTo(0, 0); })
       .catch(function () { btn.disabled = false; btn.textContent = old; alert(T.fail + (S.phoneLabel || "")); });
   });
