@@ -1452,6 +1452,25 @@
   // render hooks for the frame-by-frame video export
   window.DURATION = DURATION;
   window.scoreSound = scoreSound;
+
+  // ================= MUSIC BED (rendered separately, no voiceover flag, mixed under the voice) =================
+  // Synthesized in code, so it is free to use in ads. Sections follow the story beats.
+  function musicScore(k) {
+    const night = { bpm: 104 };
+    // party on the splav: light club pulse
+    k.music('pulse', 0, B('party').t1 + 0.3, { ...night, gain: 0.85, chords: [['A3', 'C4', 'E4', 'G4'], ['F3', 'A3', 'C4', 'E4'], ['C4', 'E4', 'G4', 'B4'], ['G3', 'B3', 'D4', 'F4']] });
+    // "a ti kao na iglama" + the worries: the beat drops out, dark pad
+    k.music('pad', B('party').t1 + 0.3, B('drinks').t0, { ...night, gain: 0.9, chords: [['A2', 'E3', 'A3', 'C4'], ['D3', 'F3', 'A3', 'C4'], ['E3', 'G#3', 'B3', 'D4']] });
+    // the drinking escalates: pulse comes back, darker
+    k.music('pulse', B('drinks').t0, B('station').t0, { ...night, gain: 0.7, chords: [['A2', 'E3', 'A3', 'C4'], ['D3', 'F3', 'A3', 'C4'], ['E3', 'G#3', 'B3', 'D4'], ['A2', 'E3', 'A3', 'C4']] });
+    // the cell: sparse low pad
+    k.music('pad', B('station').t0 + 0.3, B('seminar').t0, { ...night, gain: 0.7, chords: [['D3', 'F3', 'A3'], ['A2', 'E3', 'A3']] });
+    // seminar + the team arrives: pad building up
+    k.music('pad', B('seminar').t0, B('lift').t1 + 0.2, { ...night, gain: 0.9, chords: [['F3', 'A3', 'C4', 'E4'], ['G3', 'B3', 'D4', 'F4'], ['A3', 'C4', 'E4', 'G4']] });
+    // "Nisi sam." + the logo: warm major pulse to the end
+    k.music('pulse', B('notalone').t0 - 0.1, DURATION, { ...night, gain: 0.85, chords: [['C4', 'E4', 'G4', 'B4'], ['G3', 'B3', 'D4', 'F#4'], ['A3', 'C4', 'E4', 'G4'], ['F3', 'A3', 'C4', 'E4']] });
+  }
+  window.musicScore = musicScore;
   window.seek = (tt) => { t = H.clamp(tt, 0, DURATION); draw(t); show(); };
 
   (async () => {
