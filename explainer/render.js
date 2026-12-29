@@ -1,8 +1,8 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const { spawn } = require('child_process');
-const OUT = process.argv[2];
+const OUT = process.argv[2], PAGE = process.argv[3] || 'explainer.html';
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 600, height: 1000 } });
-  await p.goto('file:///home/user/instaunfollowers/explainer/explainer.html'); await p.waitForFunction('window.READY', null, { timeout: 30000 });
+  await p.goto('file:///home/user/instaunfollowers/explainer/' + PAGE); await p.waitForFunction('window.READY', null, { timeout: 30000 });
   // effects track
   const wav = await p.evaluate(async () => {
     const s = await SOUND.renderOffline(window.scoreSound, window.DURATION, 48000, { voiceover: true });
