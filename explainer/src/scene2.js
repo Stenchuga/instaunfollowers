@@ -648,7 +648,7 @@
       x.fillStyle = '#2fbf5b'; x.beginPath(); x.arc(-96, 0, 34, 0, TAU); x.fill();
       x.strokeStyle = '#ffffff'; x.lineWidth = 8; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(-112, 0); x.lineTo(-100, 13); x.lineTo(-80, -12); x.stroke();
       x.fillStyle = BR.brown; x.font = FH(26, 600); x.textAlign = 'left'; x.fillText('Upit poslat', -50, -12);
-      x.fillStyle = '#2fbf5b'; x.font = F(900, 18); x.fillText('✓✓', -50, 20); x.fillStyle = BR.brownL; x.font = F(700, 16); x.fillText('odgovaramo odmah', -14, 20);
+      x.fillStyle = '#2fbf5b'; x.font = F(900, 16); x.fillText('✓✓', -50, 20); x.fillStyle = BR.brownL; x.font = F(700, 14); x.fillText('odgovaramo čim vidimo', -20, 20);
       x.restore();
     }
     x.restore(); // screen clip
