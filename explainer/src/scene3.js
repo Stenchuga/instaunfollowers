@@ -24,11 +24,12 @@
 
   // ================= VOICEOVER: word times (the only source of timing) =================
   const WORDS = [
-    [0.00, 0.44, 'januar'], [0.50, 0.80, 'januar'], [0.86, 1.42, 'januar'], [1.75, 2.10, 'ponoć'], [2.10, 2.35, 'je'], [2.54, 2.94, 'ljube'], [2.94, 3.12, 'se'], [3.12, 3.42, 'svi'],
-    [4.38, 4.62, 'sem'], [4.82, 5.00, 'tebe'], [5.30, 5.89, 'nemaš'], [6.05, 6.75, 'vremena'], [6.95, 7.08, 'jer'], [7.08, 7.50, 'pišeš'], [7.50, 8.08, 'seminarski'], [8.08, 8.38, 'koji'], [8.38, 8.46, 'ti'], [8.46, 8.58, 'je'], [8.58, 8.96, 'uslov'], [8.96, 9.10, 'za'], [9.10, 9.58, 'ispit'],
-    [10.32, 10.74, 'prepusti'], [10.74, 11.30, 'seminarski'], [11.30, 11.64, 'nama'], [11.91, 12.02, 'da'], [12.02, 12.14, 'ne'], [12.14, 12.62, 'propusti'], [12.62, 13.06, 'šansu'], [13.06, 13.12, 'da'], [13.12, 13.60, 'upoznaš'], [13.60, 14.16, 'ljubav'], [14.16, 14.44, 'svog'], [14.44, 14.88, 'života'],
-    [15.71, 17.08, 'www'], [17.10, 17.48, 'tačka'], [17.48, 18.14, 'seminarski'], [18.24, 18.54, 'tačka'], [18.54, 18.78, 'in'], [18.96, 19.22, 'tačka'], [19.22, 19.55, 'rs'],
-    [20.20, 20.34, 'jer'], [20.34, 20.80, 'brinemo'], [20.80, 21.06, 'i'], [21.06, 21.18, 'za'], [21.18, 21.42, 'tvoj'], [21.42, 21.78, 'ljubavni'], [21.78, 22.10, 'život'],
+    [0.00, 0.76, 'januar'], [0.96, 1.52, 'januar'], [1.68, 2.39, 'januar'], [2.66, 3.26, 'ponoć'], [3.26, 3.36, 'je'], [3.36, 3.70, 'ljube'], [3.70, 3.96, 'se'], [3.96, 4.39, 'svi'],
+    [5.35, 5.60, 'sem'], [5.60, 5.98, 'tebe'], [6.70, 7.14, 'nemaš'], [7.14, 7.86, 'vremena'], [7.98, 8.10, 'jer'], [8.10, 8.38, 'pišeš'], [8.38, 9.22, 'seminarski'], [9.22, 9.50, 'koji'], [9.50, 9.58, 'ti'], [9.58, 9.68, 'je'], [9.68, 10.00, 'uslov'], [10.00, 10.14, 'za'], [10.14, 10.51, 'ispit'],
+    [11.39, 11.82, 'prepusti'], [11.82, 11.92, 'to'], [11.92, 12.31, 'nama'], [12.59, 12.70, 'da'], [12.70, 12.82, 'ne'], [12.82, 13.26, 'propusti'], [13.26, 13.70, 'šansu'], [13.70, 13.78, 'da'], [13.78, 14.48, 'upoznaš'], [14.48, 14.90, 'ljubav'], [14.90, 15.16, 'svog'], [15.16, 15.60, 'života'],
+    [16.30, 16.60, 'život'], [16.60, 16.76, 'u'], [16.76, 17.30, 'samoći'], [17.43, 17.66, 'ili'], [17.66, 17.72, 'da'], [17.72, 17.86, 'nam'], [17.86, 18.32, 'poveriš'], [18.32, 18.93, 'seminarski'], [19.26, 19.32, 'ti'], [19.32, 19.87, 'odlučuješ'],
+    [20.61, 21.98, 'www'], [22.00, 22.38, 'tačka'], [22.38, 23.04, 'seminarski'], [23.14, 23.44, 'tačka'], [23.44, 23.68, 'in'], [23.86, 24.12, 'tačka'], [24.12, 24.45, 'rs'],
+    [25.10, 25.24, 'jer'], [25.24, 25.70, 'brinemo'], [25.70, 25.96, 'i'], [25.96, 26.08, 'za'], [26.08, 26.32, 'tvoj'], [26.32, 26.68, 'ljubavni'], [26.68, 27.00, 'život'],
   ];
   function wd(word, n = 0) {
     let k = 0;
@@ -38,21 +39,25 @@
   const BEATS = [
     { id: 'ponoc', t0: 0, t1: wd('svi').e, screen: 'januar ×3 · 23:59 → 00:00 · vatromet · parovi se ljube' },
     { id: 'alone', t0: wd('sem').s, t1: wd('ispit').e, screen: 'sem tebe · nemaš vremena · SEMINARSKI RAD · uslov za ispit' },
-    { id: 'team', t0: wd('prepusti').s, t1: wd('nama').e, screen: 'tim uzima rad i laptop · prepusti nama' },
+    { id: 'team', t0: wd('prepusti').s, t1: wd('nama').e, screen: 'tim uzima rad i laptop · prepusti to nama' },
     { id: 'love', t0: wd('da').s, t1: wd('života').e, screen: 'susret pod vatrometom · ljubav svog života' },
-    { id: 'url', t0: wd('www').s, t1: wd('život').e, screen: 'www.seminarski.in.rs · jer brinemo i za tvoj ljubavni život' },
+    { id: 'choice', t0: wd('život', 0).s, t1: wd('odlučuješ').e, screen: 'život u samoći · ILI · da nam poveriš seminarski · ti odlučuješ?' },
+    { id: 'url', t0: wd('www').s, t1: wd('život', 1).e, screen: 'www.seminarski.in.rs · jer brinemo i za tvoj ljubavni život' },
   ];
   const B = Object.fromEntries(BEATS.map((b) => [b.id, b]));
   const DURATION = Math.round((B.url.t1 + 1.1) * 10) / 10;
   const T = {
     jan: [wd('januar', 0).s, wd('januar', 1).s, wd('januar', 2).s], ponoc: wd('ponoć').s, ljube: wd('ljube').s, svi: wd('svi').s,
     cut2: wd('sem').s - 0.3, sem: wd('sem').s, tebe: wd('tebe').s, nemas: wd('nemaš').s, vremena: wd('vremena').s, pises: wd('pišeš').s, semi: wd('seminarski', 0).s, uslov: wd('uslov').s, ispit: wd('ispit').s,
-    prepusti: wd('prepusti').s, semi2: wd('seminarski', 1).s, nama: wd('nama').s,
+    prepusti: wd('prepusti').s, semi2: wd('to').s, nama: wd('nama').s,
     cut3: wd('da', 0).s - 0.15, propusti: wd('propusti').s, sansu: wd('šansu').s, upoznas: wd('upoznaš').s, ljubav: wd('ljubav').s, zivota: wd('života').s,
+    cut5: wd('život', 0).s - 0.25, zivot0: wd('život', 0).s, samoci: wd('samoći').s, ili: wd('ili').s, da2: wd('da', 2).s, poveris: wd('poveriš').s, odlucujes: wd('odlučuješ').s, choiceEnd: wd('odlučuješ').e,
     cut4: wd('www').s - 0.3, www: wd('www').s, sem3: wd('seminarski', 2).s, in: wd('in').s, rs: wd('rs').s,
-    jer: wd('jer', 1).s, brinemo: wd('brinemo').s, tvoj: wd('tvoj').s, ljubavni: wd('ljubavni').s, zivot: wd('život').s,
+    jer: wd('jer', 1).s, brinemo: wd('brinemo').s, tvoj: wd('tvoj').s, ljubavni: wd('ljubavni').s, zivot: wd('život', 1).s,
   };
-  const pop = (t, s, d = 0.35, k = 1.6) => back(seg(t, s - 0.12, s - 0.12 + d), k);
+  const LEAD = 0.05; // a label is fully readable right as its word is heard
+  const pop = (t, s, d = 0.3, k = 1.6) => back(seg(t, s - LEAD, s - LEAD + d), k);
+  const gone = (t, e, d = 0.2) => 1 - seg(t, e, e + d); // and leaves when its phrase ends
   // ================= reference helpers (from the style) =================
   function rr(x, X, Y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
@@ -453,7 +458,7 @@
   const FW1 = makeFW(T.ponoc + 0.3, T.cut2 + 0.6, 0.34, 11, [110, 190, 610, 540]);
   FW1.unshift({ tb: T.ponoc, x: 360, y: 400, col: C.yellow, seed: 7, R: 230 });
   const FW2 = makeFW(T.cut2 - 0.6, T.cut3 + 0.4, 0.6, 22, [250, 190, 470, 360], [60, 90]);
-  const FW3 = makeFW(T.cut3 - 0.3, T.cut4 + 0.5, 0.42, 33, [110, 170, 610, 480]);
+  const FW3 = makeFW(T.cut3 - 0.3, T.cut5 + 0.5, 0.42, 33, [110, 170, 610, 480]);
   FW3.push({ tb: T.zivota, x: 360, y: 330, col: C.pink, seed: 9, R: 240 });
 
   // ================= backgrounds and props =================
@@ -604,15 +609,14 @@
     laptop(x, lerp(360, tp[1][0], take), lerp(950, tp[1][1] - 96, take), lerp(0.85, 0.7, take));
     if (tm > 0) TEAM.forEach((m, i) => blob(x, tp[i][0], tp[i][1], 72, PAL.terra, { t: t + i, mood: t > T.semi2 ? 'happy' : 'neutral', look: [i ? -1 : 1, 0], blink: blinkAt(t, m.ph), arms: take > 0.3 ? [2.75, 2.75] : [i ? 1.6 : 0.6, i ? 0.6 : 1.6] }));
     // words
-    const clear1 = 1 - seg(t, T.nemas - 0.15, T.nemas + 0.05);
-    const s1 = pop(t, T.sem, 0.4, 1.6) * clear1;
+    // every label: in on its first word, out when its phrase ends
+    const s1 = pop(t, T.sem, 0.3, 1.6) * gone(t, T.nemas - 0.25);
     if (s1 > 0.01) { x.save(); x.translate(360, 590); x.scale(s1, s1); text(x, 'sem tebe', 0, 0, 82, '#F4F2FF', { font: 'head' }); x.restore(); }
-    pill(x, 360, 590, 'nemaš vremena', 40, { s: pop(t, T.nemas, 0.35, 1.6) * (1 - seg(t, T.semi - 0.2, T.semi)), bg: C.pink, fg: '#ffffff' });
-    const out2 = 1 - seg(t, T.prepusti - 0.2, T.prepusti);
-    paperTag(x, 360, 585, pop(t, T.semi, 0.4, 1.6) * out2, -0.05);
-    const ls = pop(t, T.uslov, 0.35, 1.7) * out2;
-    if (ls > 0.01) { const w = pill(x, 384, 676, 'uslov za ispit', 32, { s: ls, bg: C.yellow, fg: C.ink }); x.save(); x.translate(384, 676); x.scale(ls, ls); lock(x, -w / 2 - 6, 0, 1.3, C.yellow); x.restore(); }
-    pill(x, 360, 590, 'prepusti nama', 44, { s: pop(t, T.nama, 0.4, 1.6), bg: BR.terra, fg: BR.cream });
+    pill(x, 360, 590, 'nemaš vremena', 40, { s: pop(t, T.nemas, 0.3, 1.6) * gone(t, wd('vremena').e), bg: C.pink, fg: '#ffffff' });
+    paperTag(x, 360, 585, pop(t, T.semi, 0.3, 1.6) * gone(t, T.uslov - 0.2), -0.05);
+    const ls = pop(t, T.uslov, 0.3, 1.7) * gone(t, wd('ispit').e + 0.2);
+    if (ls > 0.01) { const w = pill(x, 384, 590, 'uslov za ispit', 32, { s: ls, bg: C.yellow, fg: C.ink }); x.save(); x.translate(384, 590); x.scale(ls, ls); lock(x, -w / 2 - 6, 0, 1.3, C.yellow); x.restore(); }
+    pill(x, 360, 590, 'prepusti to nama', 44, { s: pop(t, T.prepusti, 0.3, 1.6), bg: BR.terra, fg: BR.cream });
   }
 
   // ================= SCENE 3: outside, the one =================
@@ -634,8 +638,60 @@
     const hs = pop(t, T.ljubav, 0.45, 1.8);
     if (hs > 0.01) heart(x, 360, lerp(820, 760, hs) - (kiss * 40), 70 * hs * (1 + 0.08 * Math.sin(t * 10)), C.pink, 1);
     hearts(x, 360, 700, t, T.zivota + 0.1, 5, [C.pink, '#ff8fb3', C.yellow]);
-    const ts = pop(t, T.ljubav, 0.4, 1.6);
+    const ts = pop(t, T.ljubav, 0.3, 1.6);
     if (ts > 0.01) { x.save(); x.translate(360, 520); x.scale(ts, ts); text(x, 'ljubav svog života', 0, 0, 64, '#F4F2FF', { font: 'head' }); x.restore(); }
+  }
+
+
+  // ================= SCENE 5: the choice. Life alone, OR leave the paper to us =================
+  function cat(x, cx, by, s, t) {
+    x.save(); x.translate(cx, by); x.scale(s, s);
+    const g = '#8c88a8', d = '#5f5b7d';
+    x.strokeStyle = d; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(34, -10); x.quadraticCurveTo(70, -20 + 8 * Math.sin(t * 3), 60, -60); x.stroke();
+    x.fillStyle = g; x.beginPath(); x.ellipse(0, -30, 46, 32, 0, 0, TAU); x.fill();
+    x.beginPath(); x.arc(-30, -70, 28, 0, TAU); x.fill();
+    x.beginPath(); x.moveTo(-54, -82); x.lineTo(-50, -112); x.lineTo(-34, -94); x.fill(); x.beginPath(); x.moveTo(-26, -96); x.lineTo(-10, -112); x.lineTo(-6, -80); x.fill();
+    x.strokeStyle = C.ink; x.lineWidth = 3.5; x.beginPath(); x.arc(-40, -70, 6, 0.1 * Math.PI, 0.9 * Math.PI); x.stroke(); x.beginPath(); x.arc(-20, -70, 6, 0.1 * Math.PI, 0.9 * Math.PI); x.stroke();
+    x.restore();
+  }
+  function cobweb(x, cx, cy, s) {
+    x.save(); x.translate(cx, cy); x.scale(s, Math.abs(s)); x.strokeStyle = 'rgba(220,216,240,0.7)'; x.lineWidth = 2;
+    for (let i = 0; i <= 5; i++) { const a = Math.PI / 2 + (i / 5) * Math.PI / 2; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * -110, Math.sin(a) * 110); x.stroke(); }
+    for (let r = 30; r <= 110; r += 26) { x.beginPath(); for (let i = 0; i <= 5; i++) { const a = Math.PI / 2 + (i / 5) * Math.PI / 2, px = Math.cos(a) * -r, py = Math.sin(a) * r; i ? x.quadraticCurveTo(Math.cos(a - 0.16) * -r * 0.85, Math.sin(a - 0.16) * r * 0.85, px, py) : x.moveTo(px, py); } x.stroke(); }
+    x.restore();
+  }
+  function scene5(x, W, H_, t) {
+    const u = eio(seg(t, T.ili - LEAD - 0.05, T.ili + 0.3)), edge = H_ - 640 * u;
+    // top: life alone (grey, a cat, cobwebs)
+    x.save(); x.beginPath(); x.rect(0, 0, W, edge); x.clip(); x.translate(0, -320 * u);
+    const g = x.createLinearGradient(0, 0, 0, H_); g.addColorStop(0, '#3a3852'); g.addColorStop(1, '#26243a'); x.fillStyle = g; x.fillRect(0, 0, W, H_ + 320);
+    cobweb(x, W, 320 * u, -1.3); cobweb(x, 0, 320 * u, 1.1);
+    x.fillStyle = '#2f2d47'; x.fillRect(0, 800, W, 800);
+    blob(x, 320, 690, 95, PAL.hero, { t, mood: 'sad', look: [0, 0.4], blink: blinkAt(t, 0.7), arms: [0.3, 0.3] });
+    x.fillStyle = 'rgba(58,56,82,0.35)'; x.beginPath(); x.arc(320, 690, 97, 0, TAU); x.fill();
+    cat(x, 520, 800, 1, t);
+    const s1 = pop(t, T.zivot0, 0.3, 1.6);
+    if (s1 > 0.01) { x.save(); x.translate(360, 470); x.scale(s1, s1); text(x, 'život u samoći', 0, 0, 64, '#d6d3ee', { font: 'head' }); x.restore(); }
+    x.restore();
+    // bottom: with us (warm, the couple, the team with the paper)
+    if (u > 0) {
+      x.save(); x.beginPath(); x.rect(0, edge, W, 640); x.clip(); x.translate(0, edge);
+      const g2 = x.createLinearGradient(0, 0, 0, 640); g2.addColorStop(0, BR.cream); g2.addColorStop(1, BR.beige); x.fillStyle = g2; x.fillRect(0, 0, W, 640);
+      x.fillStyle = BR.line; x.beginPath(); x.ellipse(360, 860, 640, 330, 0, 0, TAU); x.fill();
+      blob(x, 105, 470 - Math.abs(Math.sin(t * 5)) * 10, 58, PAL.terra, { t, mood: 'happy', arms: [2.8, 2.8] });
+      stack(x, 105, 470 - Math.abs(Math.sin(t * 5)) * 10 - 92, 0.32);
+      blob(x, 615, 470 - Math.abs(Math.sin(t * 5 + 1.3)) * 10, 58, PAL.terra, { t: t + 1, mood: 'happy', arms: [2.5 + 0.3 * Math.sin(t * 8), 1.6] });
+      pair(x, 360, 440, 78, PAL.hero, PAL.brain, 0.9, t, [0, 0], 0);
+      hearts(x, 360, 330, t, T.ili + 0.1, 3, [BR.terra, '#ff8fb3', BR.terraD]);
+      const s2 = pop(t, T.da2, 0.3, 1.6);
+      if (s2 > 0.01) { x.save(); x.translate(360, 160); x.scale(s2, s2); text(x, 'da nam poveriš seminarski', 0, 0, 46, BR.terra, { font: 'head', shadow: false }); x.restore(); }
+      x.restore();
+      // the divider: "ILI", then "ti odlučuješ?"
+      x.fillStyle = BR.terra; x.fillRect(0, edge - 4, W, 8);
+      const bi = pop(t, T.ili, 0.3, 1.8) * gone(t, wd('ti', 1).s - 0.2, 0.15);
+      if (bi > 0.01) { x.save(); x.translate(360, edge); x.scale(bi, bi); x.fillStyle = BR.terra; x.beginPath(); x.arc(0, 0, 54, 0, TAU); x.fill(); x.strokeStyle = BR.cream; x.lineWidth = 6; x.stroke(); text(x, 'ILI', 0, 2, 44, BR.cream, { font: 'head', shadow: false }); x.restore(); }
+      pill(x, 360, edge, 'ti odlučuješ', 44, { s: pop(t, wd('ti', 1).s, 0.3, 1.7), bg: BR.brown, fg: BR.cream });
+    }
   }
 
   // ================= SCENE 4: logo (cream) =================
@@ -665,9 +721,9 @@
     arrow(x, [[110, yy + 82], [260, yy + 128], [460, yy + 128], [610, yy + 78]], eio(seg(t, T.rs + 0.25, T.rs + 0.85)), BR.terra, 10, { dots: true, head: false });
     burst(x, x0 + wS + wI + wR / 2, yy, (t - T.rs) * 1.1, 88, 200, [BR.terra, BR.terraD, BR.line]);
     // "jer brinemo i za tvoj / ljubavni život"
-    const l1 = pop(t, T.jer, 0.4, 1.6);
+    const l1 = pop(t, T.jer, 0.3, 1.6);
     if (l1 > 0.01) { x.save(); x.translate(360, 545); x.scale(l1, l1); text(x, 'jer brinemo i za tvoj', 0, 0, 48, BR.brown, { font: 'head', shadow: false }); x.restore(); }
-    const l2 = pop(t, T.ljubavni, 0.45, 1.8);
+    const l2 = pop(t, T.ljubavni, 0.35, 1.8);
     if (l2 > 0.01) {
       x.save(); x.translate(360, 625); x.scale(l2, l2); text(x, 'ljubavni život', -30, 0, 70, BR.terra, { font: 'head', shadow: false });
       x.font = FH(70); heart(x, 30 + x.measureText('ljubavni život').width / 2, -4, 30 * (1 + 0.1 * Math.sin(t * 9)), BR.terra, 1); x.restore();
@@ -675,7 +731,7 @@
   }
 
   // ================= explainer =================
-  const SCENES = [[0, scene1], [T.cut2, scene2], [T.cut3, scene3], [T.cut4, scene4]];
+  const SCENES = [[0, scene1], [T.cut2, scene2], [T.cut3, scene3], [T.cut5, scene5], [T.cut4, scene4]];
   function explainer(ctx, W, H_, t) {
     const x = ctx;
     let k = 0; for (let i = 0; i < SCENES.length; i++) if (t >= SCENES[i][0]) k = i;

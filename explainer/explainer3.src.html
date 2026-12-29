@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Januar, ponoć: seminarski.in.rs</title>
-<meta name="claude:search" content="Vertikalni novogodišnji animirani spot od 23 sekunde, sa plejerom. Ponoć, vatromet, parovi se ljube, a junak sam piše seminarski. Tim mu uzima rad, on napolju upoznaje ljubav svog života, kraj je adresa sajta seminarski.in.rs.">
+<meta name="claude:search" content="Vertikalni novogodišnji animirani spot od 28 sekundi, sa plejerom. Ponoć, vatromet, parovi se ljube, a junak sam piše seminarski. Tim mu uzima rad, on napolju upoznaje ljubav svog života, pa izbor: život u samoći ili seminarski kod nas, kraj je adresa sajta seminarski.in.rs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;900&display=block">
@@ -34,8 +34,8 @@
 <div id="stage"><canvas id="cv" width="1080" height="1920" aria-label="Animirani spot"></canvas><div id="drop">Spusti audio fajl (voiceover)</div></div>
 <div class="bar">
   <button id="play" aria-label="Pusti">▶ Pusti</button>
-  <input id="scrub" type="range" min="0" max="24" step="0.01" value="0" aria-label="Premotavanje">
-  <span id="time">00:00.00 / 00:23.20</span>
+  <input id="scrub" type="range" min="0" max="28" step="0.01" value="0" aria-label="Premotavanje">
+  <span id="time">00:00.00 / 00:28.10</span>
   <button id="snd" class="ghost" aria-pressed="true">Zvuk: uklj.</button>
   <button id="loop" class="ghost" aria-pressed="true">Petlja: uklj.</button>
   <label class="btn ghost">Učitaj voiceover<input id="file" type="file" accept="audio/*"></label>
@@ -53,7 +53,7 @@
   // ================= SOUND SCORE (voiceover mode) =================
   // All times come from T (derived from BEATS / WORDS). A pop() reveal is visible from word - 0.12 s; its sound starts there too.
   function scoreSound(k) {
-    const hz = k.hz, POP = (s) => s - 0.12, FW = window.FVS.FW;
+    const hz = k.hz, POP = (s) => s - 0.05, FW = window.FVS.FW;
     const pluck = (t, n, g = 1, p = 0, minor = false) => {
       const f = hz(n);
       k.tone(t, { f, dur: 0.9, gain: 0.2 * g, a: 0.003, pan: p, verb: 0.25, minor });
@@ -112,14 +112,22 @@
     // ---- 4 THE ONE: outside, fireworks, a shooting star, the heart, the kiss
     k.play('whoosh', T.cut3 - 0.05, { dur: 0.35, top: 2200, gain: 0.6 });
     for (let i = 0; i < 4; i++) k.play('tock', T.cut3 + 0.1 + i * 0.16, { f: 300 + (i % 2) * 60, gain: 0.35, pan: -0.6 + i * 0.15, minor: true });
-    FW.s3.forEach((f) => { if (f.tb > T.cut3 && f.tb < T.cut4 + 0.2) bang(f, f.tb === T.zivota ? 1.2 : 0.45); });
+    FW.s3.forEach((f) => { if (f.tb > T.cut3 && f.tb < T.cut5 + 0.2) bang(f, f.tb === T.zivota ? 1.2 : 0.45); });
     k.play('swish', T.sansu - 0.1, { dur: 0.5, gain: 0.6 }); k.play('sparkle', T.sansu + 0.1, { n: 6, gain: 0.9 });
     pluck(POP(T.upoznas), 'E5', 0.6, -0.2); pluck(POP(T.upoznas) + 0.12, 'G5', 0.6, 0.2);
     k.play('ding', POP(T.ljubav), { f: 'A5', gain: 0.8 }); chord(POP(T.ljubav), ['F3', 'C4', 'A4', 'C5', 'E5'], 1, 1.8);
     k.tone(T.zivota + 0.05, { f: [[0, 1500], [0.05, 520]], dur: 0.07, gain: 0.16, a: 0.001, minor: true });
     for (let i = 0; i < 4; i++) k.play('pop', T.zivota + 0.2 + i * 0.12, { f: 800 + i * 110, gain: 0.5, pan: (i - 1.5) * 0.3 });
 
-    // ---- 5 URL: the logo builds word by word, "jer brinemo i za tvoj ljubavni život"
+    // ---- 5 CHOICE: a sad note and a meow, the split on "ili", a warm chord for us, a tap on "ti odlučuješ"
+    k.play('whoosh', T.cut5 - 0.05, { dur: 0.35, top: 1500, gain: 0.5 });
+    k.tone(POP(T.zivot0), { f: [[0, hz('D4')], [0.7, hz('A3')]], type: 'triangle', dur: 0.9, gain: 0.12, verb: 0.35 });
+    k.tone(T.samoci + 0.1, { f: [[0, 650], [0.12, 900], [0.4, 520]], type: 'triangle', dur: 0.45, gain: 0.06, a: 0.03, pan: 0.4, minor: true }); // meow
+    k.play('whoosh', T.ili - 0.1, { dur: 0.35, top: 2600, gain: 0.7 }); k.play('pop', POP(T.ili), { f: 700, gain: 0.9 });
+    chord(POP(T.da2), ['C3', 'G3', 'E4', 'B4'], 0.8, 1.6); k.play('sparkle', T.da2 + 0.1, { n: 5, gain: 0.6, minor: true });
+    k.play('pop', POP(T.odlucujes) - 0.06, { f: 820, gain: 0.9 }); k.play('click', T.odlucujes + 0.2, { gain: 0.8 });
+
+    // ---- 6 URL: the logo builds word by word, "jer brinemo i za tvoj ljubavni život"
     k.play('whoosh', T.cut4 - 0.05, { dur: 0.35, top: 2200, gain: 0.6 });
     k.play('pop', POP(T.www), { f: 760, minor: true });
     k.play('pop', POP(T.sem3), { f: 520, gain: 1.1 }); pluck(POP(T.sem3), 'C5', 0.6, 0, true);
