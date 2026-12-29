@@ -1279,8 +1279,6 @@
     if (handA > 0.02) { x.save(); x.globalAlpha = handA; hand(x, 600 - 105 * 1.25, heroY - 31, fx, fy + press * 4, press, age); x.restore(); }
     // the fire under his feet
     fire(x, 360, 1330, 860, fireAmp, t);
-    // "baš, baš u problemu": a little red alert pill
-    { const s = pop(t, T.problemu, 0.3, 1.8) * (1 - seg(t, T.stik + 0.3, T.stik + 0.6)); pill(x, 360, 150, 'baš, baš u problemu', 40, { s, bg: C.red, fg: '#ffffff' }); }
     // money: banknotes fly into the price box
     if (t > T.uz - 0.2) {
       const [bx, by] = L2S(pricePos({}));
@@ -1289,8 +1287,6 @@
         const nx = lerp(360 + sd * 520, bx + sd * (150 - i * 40), u), ny = lerp(by - 300 + i * 120, by + 80 + i * 10, u);
         banknote(x, nx, ny, sd * (0.5 - u * 0.4) + i * 0.08, u > 0 ? 1.1 : 0);
       });
-      const ks = pop(t, T.komp, 0.35, 1.6);
-      pill(x, 360, 940, 'adekvatna kompenzacija', 40, { s: ks, bg: C.yellow });
     }
   }
 
@@ -1492,7 +1488,6 @@
     k.noise(T.bas1 - 0.1, { dur: T.uz - T.bas1 + 0.4, color: 'brown', filter: 'lowpass', f: 700, gain: 0.22, a: 0.3, hold: T.uz - T.bas1 - 0.2, verb: 0.1 });
     k.play('whoosh', T.bas1 - 0.1, { dur: 0.4, top: 1800, gain: 0.8 }); k.play('whoosh', T.bas2 - 0.1, { dur: 0.45, top: 2400, gain: 0.9 });
     crackle(T.bas1, T.uz, 1);
-    k.play('buzz', POP(T.problemu), { f: 140, dur: 0.25, gain: 0.5, minor: true });
     tapS(T.gori + 0.05, -0.1);
     k.play('whoosh', T.gori + 0.05, { dur: 0.5, top: 3000, gain: 0.8 });
     for (let i = 0; i < 6; i++) k.play('count', T.gori + 0.1 + i * 0.07, { gain: 0.5, minor: true });
@@ -1501,7 +1496,6 @@
     // ---- 6 MONEY: zoom to the price, banknotes, coins
     k.play('riser', T.uz - 0.2, { dur: 0.5, gain: 0.5 });
     [T.adekvatnu, T.novcanu, T.komp, T.komp + 0.25].forEach((q, i) => { k.play('swish', q - 0.12, { dur: 0.2, gain: 0.6, pan: i % 2 ? 0.5 : -0.5 }); k.play('coin', q + 0.2, { gain: 0.45 }); });
-    k.play('pop', POP(T.komp), { f: 600, gain: 0.8 });
 
     // ---- 7 TEAM: warm flood, papers thrown away, the team comes over, spotlight, hearts
     k.play('riser', T.flood[0] - 0.3, { dur: 0.6, gain: 0.7 });

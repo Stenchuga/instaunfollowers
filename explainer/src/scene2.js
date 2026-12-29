@@ -844,8 +844,6 @@
     if (handA > 0.02) { x.save(); x.globalAlpha = handA; hand(x, 600 - 105 * 1.25, heroY - 31, fx, fy + press * 4, press, age); x.restore(); }
     // the fire under his feet
     fire(x, 360, 1330, 860, fireAmp, t);
-    // "baš, baš u problemu": a little red alert pill
-    { const s = pop(t, T.problemu, 0.3, 1.8) * (1 - seg(t, T.stik + 0.3, T.stik + 0.6)); pill(x, 360, 150, 'baš, baš u problemu', 40, { s, bg: C.red, fg: '#ffffff' }); }
     // money: banknotes fly into the price box
     if (t > T.uz - 0.2) {
       const [bx, by] = L2S(pricePos({}));
@@ -854,8 +852,6 @@
         const nx = lerp(360 + sd * 520, bx + sd * (150 - i * 40), u), ny = lerp(by - 300 + i * 120, by + 80 + i * 10, u);
         banknote(x, nx, ny, sd * (0.5 - u * 0.4) + i * 0.08, u > 0 ? 1.1 : 0);
       });
-      const ks = pop(t, T.komp, 0.35, 1.6);
-      pill(x, 360, 940, 'adekvatna kompenzacija', 40, { s: ks, bg: C.yellow });
     }
   }
 
