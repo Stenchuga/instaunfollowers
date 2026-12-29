@@ -1275,8 +1275,8 @@
     const age = Math.min(...[tp.hitna, tp.gori].map((q) => (t >= q ? t - q : 9)));
     const [fx, fy] = L2S(fl);
     const handA = 1 - z;
-    blob(x, 600, heroY, 105, PAL.hero, { t, mood, look: [-0.8, -0.7], blink: blinkAt(t, 1.7), sweat: t > T.bas1 && t < T.uz ? 1 : 0, arms: [0.5, 2.7] });
-    if (handA > 0.02) { x.save(); x.globalAlpha = handA; hand(x, 560, heroY - 20, fx, fy + press * 4, press, age); x.restore(); }
+    blob(x, 600, heroY, 105, PAL.hero, { t, mood, look: [-0.8, -0.7], blink: blinkAt(t, 1.7), sweat: t > T.bas1 && t < T.uz ? 1 : 0, arms: [2.4, 2.7] });
+    if (handA > 0.02) { x.save(); x.globalAlpha = handA; hand(x, 600 - 105 * 1.25, heroY - 31, fx, fy + press * 4, press, age); x.restore(); }
     // the fire under his feet
     fire(x, 360, 1330, 860, fireAmp, t);
     // "baš, baš u problemu": a little red alert pill
@@ -1357,14 +1357,14 @@
     const L2S = (p) => [pcx + p[0] * ps, pcy + p[1] * ps];
     const rest = [110, 300], o2 = optPos(st, 2), bt = btnPos({ home: true, scroll: HOME_H });
     const o2f = optPos({ home: true, scroll: HOME_H }, 2);
-    const keys = [[0, rest], [tapR - 0.45, rest], [tapR - 0.1, [140, o2f[1]]], [tapR + 0.3, [140, o2f[1]]], [tapB - 0.12, [100, bt[1]]], [tapB + 0.35, [100, bt[1]]], [tapB + 0.8, rest], [999, rest]];
+    const keys = [[0, rest], [tapR - 0.45, rest], [tapR - 0.1, [140, o2f[1]]], [tapR + 0.3, [140, o2f[1]]], [tapB - 0.12, [100, bt[1]]], [tapB + 0.12, [100, bt[1]]], [tapB + 0.45, rest], [999, rest]];
     let fl = rest; for (let i = 0; i < keys.length - 1; i++) if (t >= keys[i][0] && t < keys[i + 1][0]) { const u = eio(seg(t, keys[i][0], keys[i + 1][0])); fl = [lerp(keys[i][1][0], keys[i + 1][1][0], u), lerp(keys[i][1][1], keys[i + 1][1][1], u)]; }
     const press = Math.max(...[tapR, tapB].map((q) => seg(t, q - 0.08, q) * (1 - seg(t, q + 0.05, q + 0.2))));
     const age = Math.min(...[tapR, tapB].map((q) => (t >= q ? t - q : 9)));
     const [fx, fy] = L2S(fl);
     const heroY = 1160 + lerp(300, 0, enter);
-    blob(x, 600, heroY, 105, PAL.hero, { t, mood: 'happy', look: [-0.8, -0.7], blink: blinkAt(t, 0.7), arms: [0.5, 2.7] });
-    hand(x, 560, heroY - 20, fx, fy + press * 4, press, age);
+    blob(x, 600, heroY, 105, PAL.hero, { t, mood: 'happy', look: [-0.8, -0.7], blink: blinkAt(t, 0.7), arms: [2.4, 2.7] });
+    hand(x, 600 - 105 * 1.25, heroY - 31, fx, fy + press * 4, press, age);
     if (t > T.upit) burst(x, 330, 720, (t - T.upit) * 1.2, 95, 220, [BR.terra, '#2fbf5b', '#ffffff']);
     void o2;
   }
